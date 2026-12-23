@@ -8,7 +8,7 @@ const heart=$('#favbtn svg').outerHTML;
 let cat='all', shown=24, list=I, cur=0;
 function card(id,c,n){
   const d=document.createElement('div'); d.className='card';
-  d.innerHTML='<button type="button" class="open"><img loading="lazy" alt="'+C.groups[c]+' '+id+'" src="'+src(id,true)+'"></button><button type="button" class="heart" data-id="'+id+'" aria-label="'+C.addfav+'" aria-pressed="'+favs.includes(id)+'">'+heart+'</button>';
+  d.innerHTML='<button type="button" class="open"><img loading="lazy" alt="'+C.groups[c]+' – Rosso Velluto Bratislava, '+id+'" src="'+src(id,true)+'"></button><button type="button" class="heart" data-id="'+id+'" aria-label="'+C.addfav+'" aria-pressed="'+favs.includes(id)+'">'+heart+'</button>';
   d.querySelector('.open').onclick=()=>open(n);
   d.querySelector('.heart').onclick=()=>toggle(id);
   return d;
@@ -32,7 +32,7 @@ function sync(){
   $('#favgrid').replaceChildren(...favs.map(f=>{const d=document.createElement('div');d.className='card';d.innerHTML='<img alt="'+f+'" src="'+src(f,true)+'"><button type="button" class="heart" aria-label="×" aria-pressed="true">'+heart+'</button>';d.querySelector('button').onclick=()=>toggle(f);return d}));
 }
 function toggle(id){favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];try{localStorage.setItem('rv-fav',JSON.stringify(favs))}catch(e){}sync()}
-function show(){const id=list[cur][0];$('#big').src=src(id);$('#big').alt=C.groups[list[cur][1]]+' '+id;$('#cap').textContent=C.groups[list[cur][1]]+' · '+id;$('#want').href=wa(C.msg+' '+id+'\n'+link(id));$('#boxfav').setAttribute('aria-pressed',favs.includes(id))}
+function show(){const id=list[cur][0];$('#big').src=src(id);$('#big').alt=C.groups[list[cur][1]]+' – Rosso Velluto Bratislava, '+id;$('#cap').textContent=C.groups[list[cur][1]]+' · '+id;$('#want').href=wa(C.msg+' '+id+'\n'+link(id));$('#boxfav').setAttribute('aria-pressed',favs.includes(id))}
 function open(n){cur=n;show();$('#box').showModal()}
 const step=d=>{cur=(cur+d+list.length)%list.length;show()};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#x').onclick=()=>$('#box').close();
