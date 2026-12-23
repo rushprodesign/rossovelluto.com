@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rossovelluto.com/sitemap.xml
